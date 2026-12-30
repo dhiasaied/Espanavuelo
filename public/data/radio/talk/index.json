@@ -1,0 +1,127 @@
+{
+  "ciutat-gracia": {
+    "file": "talk/ciutat-gracia.mp3",
+    "title": "Gràcia estén el cel",
+    "seconds": 39.666
+  },
+  "ciutat-boira": {
+    "file": "talk/ciutat-boira.mp3",
+    "title": "El Tibidabo, una illa",
+    "seconds": 39.1
+  },
+  "ciutat-rondes": {
+    "file": "talk/ciutat-rondes.mp3",
+    "title": "Un piano a la ronda",
+    "seconds": 38.098
+  },
+  "ciutat-tren": {
+    "file": "talk/ciutat-tren.mp3",
+    "title": "De Lleida a la plaça del Sol",
+    "seconds": 41.149
+  },
+  "ciutat-ebre": {
+    "file": "talk/ciutat-ebre.mp3",
+    "title": "Cartes que baixen per l’Ebre",
+    "seconds": 38.01
+  },
+  "ciutat-mercat": {
+    "file": "talk/ciutat-mercat.mp3",
+    "title": "L’hora del mercat",
+    "seconds": 35.432
+  },
+  "gol-inici": {
+    "file": "talk/gol-inici.mp3",
+    "title": "El clàssic · Primera jugada",
+    "seconds": 38.975
+  },
+  "gol-contra": {
+    "file": "talk/gol-contra.mp3",
+    "title": "Minut 22 · La contra",
+    "seconds": 33.838
+  },
+  "gol-empat": {
+    "file": "talk/gol-empat.mp3",
+    "title": "A tocar del descans",
+    "seconds": 39.878
+  },
+  "gol-fora-de-joc": {
+    "file": "talk/gol-fora-de-joc.mp3",
+    "title": "Segona part · Un pam",
+    "seconds": 37.767
+  },
+  "gol-penal": {
+    "file": "talk/gol-penal.mp3",
+    "title": "Minut 80 · Cara a cara",
+    "seconds": 36.854
+  },
+  "gol-final": {
+    "file": "talk/gol-final.mp3",
+    "title": "Temps afegit · L’última pilota",
+    "seconds": 46.32
+  },
+  "dj-brisa": {
+    "file": "talk/dj-brisa.mp3",
+    "title": "La pista de la Barceloneta",
+    "seconds": 10.15
+  },
+  "dj-nit": {
+    "file": "talk/dj-nit.mp3",
+    "title": "L’últim semàfor",
+    "seconds": 7.232
+  },
+  "dj-moll": {
+    "file": "talk/dj-moll.mp3",
+    "title": "Taula per a dos",
+    "seconds": 13.108
+  },
+  "dj-palau": {
+    "file": "talk/dj-palau.mp3",
+    "title": "Les mans de la pianista",
+    "seconds": 11.915
+  },
+  "dj-garatge": {
+    "file": "talk/dj-garatge.mp3",
+    "title": "Assaig a Poblenou",
+    "seconds": 10.471
+  },
+  "ad-gola": {
+    "file": "talk/ad-gola.mp3",
+    "title": "Pastillas Segundo Tiempo",
+    "seconds": 12.08
+  },
+  "ad-patos": {
+    "file": "talk/ad-patos.mp3",
+    "title": "Escuela de aparcamiento Patitos",
+    "seconds": 16.205
+  },
+  "ad-aparcado": {
+    "file": "talk/ad-aparcado.mp3",
+    "title": "Aparcamientos Ya Estaba",
+    "seconds": 18.002
+  },
+  "ad-crujido": {
+    "file": "talk/ad-crujido.mp3",
+    "title": "Panadería El Escándalo",
+    "seconds": 13.799
+  },
+  "ad-sombrillas": {
+    "file": "talk/ad-sombrillas.mp3",
+    "title": "Sombrillas Memoria",
+    "seconds": 16.547
+  },
+  "ad-timbres": {
+    "file": "talk/ad-timbres.mp3",
+    "title": "Timbres Disculpe",
+    "seconds": 18.18
+  },
+  "ad-cafe": {
+    "file": "talk/ad-cafe.mp3",
+    "title": "Café Párpado",
+    "seconds": 15.403
+  },
+  "ad-retrovisor": {
+    "file": "talk/ad-retrovisor.mp3",
+    "title": "Retrovisores Ayer",
+    "seconds": 19.445
+  }
+}

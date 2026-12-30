@@ -1,0 +1,340 @@
+{
+ "id": "remotely",
+ "name": "Remotely",
+ "seen": "2026-12-26",
+ "site": "https://www.remotely.works/",
+ "room": "glass",
+ "gift": "mug",
+ "facts": [
+  "Helps developers in Latin America and Europe find better-paid roles with US companies.",
+  "Developers negotiate their pay directly. The company pays a separate management fee (remotely.works/pricing).",
+  "Forward-deployed engineers build and test AI systems with client teams, then help them take ownership (remotely.works/deploy-ai)."
+ ],
+ "slots": {
+  "product": "the engineer matching service",
+  "customer": "a team looking for an engineer",
+  "customers": "teams hiring engineers",
+  "mishap": "the interview starts an hour early"
+ },
+ "people": {
+  "a": {
+   "name": "Uletta Masboira",
+   "title": "Runs the matching team",
+   "voice": {
+    "gender": "f",
+    "age": 39,
+    "accent": "Barcelona",
+    "mood": "direct, a little mischievous"
+   }
+  },
+  "b": {
+   "name": "Orfeo Rocallum",
+   "title": "Builds the interview tools",
+   "voice": {
+    "gender": "m",
+    "age": 31,
+    "accent": "Madrid",
+    "mood": "thoughtful, likes puzzles"
+   }
+  }
+ },
+ "receptionist": {
+  "gender": "f",
+  "name": "Iloria"
+ },
+ "posters": [
+  "What will they build?",
+  "Whose nine?",
+  "First day, first call"
+ ],
+ "board": "Two clocks, one call",
+ "goals": [],
+ "hints": [
+  {
+   "id": "clocks",
+   "where": "poster",
+   "text": "Two clocks marked New York and Buenos Aires. A note below says: The clocks change in March. Well, one of them does."
+  },
+  {
+   "id": "record",
+   "where": "demo",
+   "text": "The first screen shows a list of skills. The second shows what each person built, who uses it and what broke. The second screen is covered in fingerprints."
+  },
+  {
+   "id": "chair",
+   "where": "desk",
+   "text": "Iloria keeps a spare chair by her desk. On the back: For the new person. On the seat: A list of names to call when stuck."
+  }
+ ],
+ "hello": {
+  "nodes": {
+   "q": {
+    "who": "b",
+    "say": "Thank you for coming at nine. I was here at eight. So was the other candidate, but in a different country. How do you put a meeting in the diary?",
+    "do": "stand shake",
+    "shot": "wide",
+    "options": [
+     {
+      "text": "Ask both people when they can talk. Send one invitation that shows each their local time.",
+      "tone": "honest",
+      "add": {
+       "fit": 6,
+       "craft": 4
+      },
+      "then": "time"
+     },
+     {
+      "text": "I write nine in the subject line. In capitals.",
+      "tone": "funny",
+      "add": {
+       "fit": 4,
+       "craft": -4
+      },
+      "then": "sign"
+     },
+     {
+      "text": "Use the time at headquarters for everything.",
+      "tone": "safe",
+      "add": {
+       "fit": -5,
+       "craft": -2
+      },
+      "then": "sign"
+     },
+     {
+      "text": "Which week in March? One of your clocks will move and the other will stay put.",
+      "tone": "bold",
+      "secret": "clocks",
+      "add": {
+       "craft": 8,
+       "nerve": 5
+      },
+      "then": "time"
+     }
+    ]
+   },
+   "time": {
+    "who": "b",
+    "say": "You are in charge of the calendar. I resign with immediate effect.",
+    "do": "laugh sit",
+    "shot": "two"
+   },
+   "sign": {
+    "who": "a",
+    "say": "See the sign behind you? Whose nine? I had it printed after the third time.",
+    "do": "point sit",
+    "shot": "two"
+   }
+  }
+ },
+ "case": {
+  "goal": {
+   "text": "Find out what the engineer has built",
+   "flag": "built"
+  },
+  "nodes": {
+   "q": {
+    "who": "a",
+    "say": "A shop needs an engineer to help sort returns. Two people have used the same AI tools. I have time to make one call. Who gets it?",
+    "do": "lean",
+    "shot": "over",
+    "options": [
+     {
+      "text": "The one with the longest list of tools. Less to teach.",
+      "tone": "safe",
+      "add": {
+       "craft": -6
+      },
+      "then": "list"
+     },
+     {
+      "text": "Find out who has built something a shop still uses. Ask the shop why.",
+      "tone": "honest",
+      "sets": "built",
+      "add": {
+       "craft": 7,
+       "fit": 5
+      },
+      "then": "shop"
+     },
+     {
+      "text": "Give me ten minutes with the returns clerk before I pick.",
+      "tone": "bold",
+      "add": {
+       "nerve": 5,
+       "fit": 2
+      },
+      "then": "shop"
+     },
+     {
+      "text": "Open the second screen. Who can tell us what broke and how they fixed it?",
+      "tone": "bold",
+      "sets": "built",
+      "secret": "record",
+      "add": {
+       "craft": 8,
+       "nerve": 5
+      },
+      "then": "shop"
+     }
+    ]
+   },
+   "list": {
+    "who": "b",
+    "say": "That one has listed the same tool in three languages. It is a very long list.",
+    "do": "think",
+    "shot": "close"
+   },
+   "shop": {
+    "who": "a",
+    "say": "The clerk still uses a little button one of them made. It shows the original order beside the return. Saves her an hour a day.",
+    "do": "nod",
+    "shot": "close"
+   }
+  }
+ },
+ "doubt": {
+  "goal": {
+   "text": "Get the new hire a second pair of hands",
+   "flag": "pair"
+  },
+  "nodes": {
+   "q": {
+    "who": "b",
+    "say": "Our engineer started on Monday. It is Tuesday afternoon now. No questions, no messages. A good sign?",
+    "do": "coffee",
+    "shot": "two",
+    "options": [
+     {
+      "text": "I would call and work through the first return together.",
+      "tone": "honest",
+      "sets": "pair",
+      "add": {
+       "fit": 7,
+       "nerve": 4
+      },
+      "then": "call"
+     },
+     {
+      "text": "Yes. That is why we hired someone senior.",
+      "tone": "safe",
+      "add": {
+       "fit": -7
+      },
+      "then": "wait"
+     },
+     {
+      "text": "I would send a photo of my own first day. Half an hour staring at the wrong login screen.",
+      "tone": "funny",
+      "add": {
+       "fit": 6
+      },
+      "then": "wait"
+     },
+     {
+      "text": "Give them the list on the spare chair. Ask the first person on it to call now.",
+      "tone": "bold",
+      "sets": "pair",
+      "secret": "chair",
+      "add": {
+       "fit": 8,
+       "nerve": 5
+      },
+      "then": "call"
+     }
+    ]
+   },
+   "call": {
+    "who": "b",
+    "say": "It took thirty seconds to find the problem. We sent the invitation to the wrong address.",
+    "do": "phone",
+    "shot": "close"
+   },
+   "wait": {
+    "who": "a",
+    "say": "They have been waiting for an invitation since yesterday. I am going to make that call now.",
+    "do": "phone",
+    "shot": "close"
+   }
+  }
+ },
+ "yours": {
+  "nodes": {
+   "q": {
+    "who": "a",
+    "say": "Your turn. What did we forget to tell you?",
+    "do": "lean",
+    "shot": "over",
+    "options": [
+     {
+      "text": "What do you ask both sides after the first month?",
+      "tone": "honest",
+      "add": {
+       "fit": 6,
+       "craft": 4
+      },
+      "then": "month"
+     },
+     {
+      "text": "Whose nine is it now?",
+      "tone": "funny",
+      "add": {
+       "fit": 4
+      },
+      "then": "nine"
+     },
+     {
+      "text": "Nothing. I will find out when I start.",
+      "tone": "bluff",
+      "add": {
+       "nerve": 2,
+       "fit": -7
+      },
+      "then": "nine"
+     }
+    ]
+   },
+   "month": {
+    "who": "a",
+    "say": "What did you build together? Then we compare answers. It gets interesting when they name different things.",
+    "do": "nod",
+    "shot": "close"
+   },
+   "nine": {
+    "who": "b",
+    "say": "Hang on. I have to check the clocks.",
+    "do": "laugh",
+    "shot": "close"
+   }
+  }
+ },
+ "hired": [
+  {
+   "who": "a",
+   "say": "Yes. Your first morning is with the shop. They have a long list of things they want to show you."
+  },
+  {
+   "who": "b",
+   "say": "I sent the invitation. Please check the time."
+  }
+ ],
+ "failed": {
+  "craft": {
+   "who": "b",
+   "say": "Not yet. Bring me an example we can check with someone who used it.",
+   "why": "They needed evidence of what works in the shop."
+  },
+  "fit": {
+   "who": "a",
+   "say": "I am going to say no. Next time, make time for the person on the other end of the call.",
+   "why": "They wanted both sides of the match to have a say."
+  },
+  "nerve": {
+   "who": "a",
+   "say": "Not this time. If the invitation looks wrong, stop the meeting. We can always send another one.",
+   "why": "They wanted you to speak up sooner."
+  }
+ },
+ "jobs": [],
+ "color": "#24364f"
+}

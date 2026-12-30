@@ -1,0 +1,294 @@
+{
+ "id": "melso",
+ "name": "Melso",
+ "seen": "2026-12-28",
+ "site": "https://melso.ai/en",
+ "room": "loft",
+ "color": "#d13b32",
+ "gift": "mug",
+ "people": {
+  "a": {
+   "name": "Aurelio Brisamar",
+   "title": "Founder & CEO",
+   "voice": {
+    "gender": "m",
+    "age": 28,
+    "mood": "warm, curious, gets straight to the numbers"
+   }
+  },
+  "b": {
+   "name": "Ondina Puigneu",
+   "title": "Tax adviser",
+   "invented": true,
+   "voice": {
+    "gender": "f",
+    "age": 37,
+    "mood": "precise, quietly amused"
+   }
+  }
+ },
+ "facts": [
+  "Melso automates accounting, tax and payroll.",
+  "Barcelona is the disclosed city, not a confirmed street address.",
+  "https://melso.ai/en/careers",
+  "https://www.ycombinator.com/companies/melso"
+ ],
+ "slots": {
+  "product": "the bookkeeping service",
+  "customer": "a freelance designer",
+  "customers": "freelancers and small companies",
+  "mishap": "a client receives the same invoice twice"
+ },
+ "posters": [
+  "Show your work",
+  "One ledger",
+  "Check the receipt"
+ ],
+ "board": "Quarter close",
+ "hints": [
+  {
+   "id": "date",
+   "where": "desk",
+   "text": "One item arrived after the previous firm closed the books."
+  },
+  {
+   "id": "bank",
+   "where": "demo",
+   "text": "The bank transfer covers two different invoices."
+  },
+  {
+   "id": "receipt",
+   "where": "poster",
+   "text": "A draft has no filing receipt."
+  }
+ ],
+ "hello": {
+  "goal": {
+   "flag": "cutoff",
+   "text": "Compare the same period"
+  },
+  "nodes": {
+   "q": {
+    "who": "a",
+    "say": "A designer moves her books here. The closing totals differ. Where do you start?",
+    "do": "stand shake",
+    "shot": "wide",
+    "options": [
+     {
+      "text": "Compare the two ledgers at the same time.",
+      "tone": "honest",
+      "add": {
+       "craft": 7,
+       "fit": 5
+      },
+      "sets": "cutoff",
+      "then": "answer"
+     },
+     {
+      "text": "Take the higher total.",
+      "tone": "bluff",
+      "add": {
+       "fit": -6,
+       "craft": -4
+      },
+      "then": "answer"
+     },
+     {
+      "text": "Check the late arrival against the old cutoff.",
+      "tone": "bold",
+      "add": {
+       "nerve": 7,
+       "craft": 5
+      },
+      "secret": "date",
+      "sets": "cutoff",
+      "then": "answer"
+     }
+    ]
+   },
+   "answer": {
+    "who": "b",
+    "say": "One item arrived overnight. Now let’s look at her payment.",
+    "do": "nod",
+    "shot": "two"
+   }
+  }
+ },
+ "case": {
+  "goal": {
+   "flag": "match",
+   "text": "Reconcile the transfer"
+  },
+  "nodes": {
+   "q": {
+    "who": "b",
+    "say": "The bank shows €900. One invoice shows €600. What do you do?",
+    "do": "lean",
+    "shot": "over",
+    "options": [
+     {
+      "text": "Check the payment reference and the open balances.",
+      "tone": "honest",
+      "add": {
+       "craft": 7,
+       "fit": 5
+      },
+      "sets": "match",
+      "then": "answer"
+     },
+     {
+      "text": "Change the invoice to €900.",
+      "tone": "safe",
+      "add": {
+       "fit": -6,
+       "craft": -4
+      },
+      "then": "answer"
+     },
+     {
+      "text": "Look for a second invoice of €300 and confirm the split.",
+      "tone": "bold",
+      "add": {
+       "nerve": 7,
+       "craft": 5
+      },
+      "secret": "bank",
+      "sets": "match",
+      "then": "answer"
+     }
+    ]
+   },
+   "answer": {
+    "who": "a",
+    "say": "We found a second invoice. One transfer, two balances.",
+    "do": "nod",
+    "shot": "two"
+   }
+  }
+ },
+ "doubt": {
+  "goal": {
+   "flag": "filing",
+   "text": "Verify the submission"
+  },
+  "nodes": {
+   "q": {
+    "who": "a",
+    "say": "The screen says ready. Can we tell the client we’ve filed?",
+    "do": "lean",
+    "shot": "over",
+    "options": [
+     {
+      "text": "Check the submission record first.",
+      "tone": "honest",
+      "add": {
+       "craft": 7,
+       "fit": 5
+      },
+      "sets": "filing",
+      "then": "answer"
+     },
+     {
+      "text": "Yes, the numbers agree.",
+      "tone": "safe",
+      "add": {
+       "fit": -6,
+       "craft": -4
+      },
+      "then": "answer"
+     },
+     {
+      "text": "Find the filing receipt and verify the period.",
+      "tone": "bold",
+      "add": {
+       "nerve": 7,
+       "craft": 5
+      },
+      "secret": "receipt",
+      "sets": "filing",
+      "then": "answer"
+     }
+    ]
+   },
+   "answer": {
+    "who": "b",
+    "say": "Ready is not filed. We need the receipt.",
+    "do": "nod",
+    "shot": "two"
+   }
+  }
+ },
+ "yours": {
+  "nodes": {
+   "q": {
+    "who": "b",
+    "say": "What would you like to see before joining us?",
+    "do": "lean",
+    "shot": "over",
+    "options": [
+     {
+      "text": "A return that needed a human review.",
+      "tone": "honest",
+      "add": {
+       "craft": 7,
+       "fit": 5
+      },
+      "then": "answer"
+     },
+     {
+      "text": "I’m happy to skip that.",
+      "tone": "safe",
+      "add": {
+       "fit": -6,
+       "craft": -4
+      },
+      "then": "answer"
+     },
+     {
+      "text": "The last rule the team changed after a client question.",
+      "tone": "bold",
+      "add": {
+       "nerve": 7,
+       "craft": 5
+      },
+      "then": "answer"
+     }
+    ]
+   },
+   "answer": {
+    "who": "a",
+    "say": "Let’s open a training example.",
+    "do": "nod",
+    "shot": "two"
+   }
+  }
+ },
+ "hired": [
+  {
+   "who": "a",
+   "say": "We’d like you on the team."
+  },
+  {
+   "who": "b",
+   "say": "I’ll save you a seat at the next review."
+  }
+ ],
+ "failed": {
+  "craft": {
+   "who": "b",
+   "say": "Check every document before changing the books.",
+   "why": "Reconcile the records first."
+  },
+  "fit": {
+   "who": "a",
+   "say": "Explain the change to the client next time.",
+   "why": "Keep the client informed."
+  },
+  "nerve": {
+   "who": "a",
+   "say": "Tell us when you would stop a filing.",
+   "why": "Make a clear decision."
+  }
+ },
+ "jobs": []
+}

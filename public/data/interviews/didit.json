@@ -1,0 +1,309 @@
+{
+ "id": "didit",
+ "name": "Didit",
+ "seen": "2026-12-28",
+ "site": "https://didit.me/",
+ "room": "glass",
+ "color": "#2954cc",
+ "gift": "cap",
+ "people": {
+  "a": {
+   "name": "Nicandro Quillén",
+   "title": "Co-founder & CEO",
+   "voice": {
+    "gender": "m",
+    "age": 27,
+    "mood": "friendly, fast, likes a concrete example"
+   }
+  },
+  "b": {
+   "name": "Evandro Quillén",
+   "title": "Co-founder & CTO",
+   "voice": {
+    "gender": "m",
+    "age": 27,
+    "mood": "measured, dry, pauses before a question"
+   }
+  }
+ },
+ "facts": [
+  "Didit builds identity verification and fraud prevention software.",
+  "Barcelona site: https://didit.me/docs/ISO27001-Didit.pdf",
+  "Founders: https://www.ycombinator.com/companies/didit"
+ ],
+ "slots": {
+  "product": "the identity verification API",
+  "customer": "a developer building a rental app",
+  "customers": "developers adding identity checks",
+  "mishap": "the demo stops before the first check finishes"
+ },
+ "posters": [
+  "Show the first check",
+  "Ask the developer",
+  "What happened next?"
+ ],
+ "board": "From clip to customer",
+ "hints": [
+  {
+   "id": "views",
+   "where": "desk",
+   "text": "The launch report ends at video views. Nobody counted a first successful check."
+  },
+  {
+   "id": "rent",
+   "where": "demo",
+   "text": "Three rental developers asked the same question: what does the rider see while a check is pending?"
+  },
+  {
+   "id": "split",
+   "where": "poster",
+   "text": "The Spanish and English tutorials went to very different audiences."
+  }
+ ],
+ "hello": {
+  "goal": {
+   "flag": "measure",
+   "text": "Define a useful conversion"
+  },
+  "nodes": {
+   "q": {
+    "who": "a",
+    "say": "Two creators show our API. One gets 80,000 views, the other 800. We can renew one. Which one?",
+    "do": "stand shake",
+    "shot": "wide",
+    "options": [
+     {
+      "text": "Ask how many relevant teams tried the product after each video.",
+      "tone": "honest",
+      "add": {
+       "craft": 7,
+       "fit": 5
+      },
+      "sets": "measure",
+      "then": "answer"
+     },
+     {
+      "text": "Renew the big one. A hundred times the reach.",
+      "tone": "safe",
+      "add": {
+       "fit": -6,
+       "craft": -4
+      },
+      "then": "answer"
+     },
+     {
+      "text": "Count first completed checks per euro, not just clicks.",
+      "tone": "bold",
+      "add": {
+       "nerve": 7,
+       "craft": 5
+      },
+      "secret": "views",
+      "sets": "measure",
+      "then": "answer"
+     }
+    ]
+   },
+   "answer": {
+    "who": "b",
+    "say": "We have numbers for plays, not for product use. That’s your first week.",
+    "do": "nod",
+    "shot": "two"
+   }
+  }
+ },
+ "case": {
+  "goal": {
+   "flag": "story",
+   "text": "Give the demo a real rider"
+  },
+  "nodes": {
+   "q": {
+    "who": "b",
+    "say": "A creator can give us 30 seconds. Their audience builds transport apps. What do you put on screen?",
+    "do": "lean",
+    "shot": "over",
+    "options": [
+     {
+      "text": "A rider at a kiosk, the check and the result in the rental app.",
+      "tone": "honest",
+      "add": {
+       "craft": 7,
+       "fit": 5
+      },
+      "sets": "story",
+      "then": "answer"
+     },
+     {
+      "text": "Our entire feature list, read very quickly.",
+      "tone": "funny",
+      "add": {
+       "fit": -6,
+       "craft": -4
+      },
+      "then": "answer"
+     },
+     {
+      "text": "Show the waiting screen, then the result. Link the working example.",
+      "tone": "bold",
+      "add": {
+       "nerve": 7,
+       "craft": 5
+      },
+      "secret": "rent",
+      "sets": "story",
+      "then": "answer"
+     }
+    ]
+   },
+   "answer": {
+    "who": "a",
+    "say": "Now a developer can see which part of their product we would change.",
+    "do": "nod",
+    "shot": "two"
+   }
+  }
+ },
+ "doubt": {
+  "goal": {
+   "flag": "compare",
+   "text": "Compare like audiences"
+  },
+  "nodes": {
+   "q": {
+    "who": "a",
+    "say": "The Spanish version gets twice as many signups. Do we move the entire budget?",
+    "do": "lean",
+    "shot": "over",
+    "options": [
+     {
+      "text": "Compare the audiences and costs before a small repeat.",
+      "tone": "honest",
+      "add": {
+       "craft": 7,
+       "fit": 5
+      },
+      "sets": "compare",
+      "then": "answer"
+     },
+     {
+      "text": "Yes. Double signups means double customers.",
+      "tone": "bluff",
+      "add": {
+       "fit": -6,
+       "craft": -4
+      },
+      "then": "answer"
+     },
+     {
+      "text": "Test both cuts with similar audiences and track activation.",
+      "tone": "bold",
+      "add": {
+       "nerve": 7,
+       "craft": 5
+      },
+      "secret": "split",
+      "sets": "compare",
+      "then": "answer"
+     }
+    ]
+   },
+   "answer": {
+    "who": "b",
+    "say": "The Spanish creator teaches developers. The other reviews phones. Language wasn’t the only difference.",
+    "do": "nod",
+    "shot": "two"
+   }
+  }
+ },
+ "yours": {
+  "nodes": {
+   "q": {
+    "who": "b",
+    "say": "You have our calendars for an hour next week. What should we do together?",
+    "do": "lean",
+    "shot": "over",
+    "options": [
+     {
+      "text": "Watch a new developer try the tutorial and fix the first stumbling block.",
+      "tone": "honest",
+      "add": {
+       "craft": 7,
+       "fit": 5
+      },
+      "then": "answer"
+     },
+     {
+      "text": "Record a longer version of the company history.",
+      "tone": "safe",
+      "add": {
+       "fit": -6,
+       "craft": -4
+      },
+      "then": "answer"
+     },
+     {
+      "text": "Call three teams that signed up but never ran a check.",
+      "tone": "bold",
+      "add": {
+       "nerve": 7,
+       "craft": 5
+      },
+      "then": "answer"
+     }
+    ]
+   },
+   "answer": {
+    "who": "a",
+    "say": "Bring the questions. We’ll bring the developers.",
+    "do": "nod",
+    "shot": "two"
+   }
+  }
+ },
+ "hired": [
+  {
+   "who": "a",
+   "say": "I’d like you to run our next launch."
+  },
+  {
+   "who": "b",
+   "say": "First decision: which of us has to be the rider?"
+  }
+ ],
+ "failed": {
+  "craft": {
+   "who": "b",
+   "say": "Next time, follow one viewer all the way to a working integration.",
+   "why": "Connect the launch to actual product use."
+  },
+  "fit": {
+   "who": "a",
+   "say": "Come back with a demo a developer can use.",
+   "why": "Start with the audience’s problem."
+  },
+  "nerve": {
+   "who": "a",
+   "say": "Choose one small experiment and tell us what would stop it.",
+   "why": "Make a decision the team can test."
+  }
+ },
+ "jobs": [
+  {
+   "title": "Growth Lead",
+   "url": "https://didit.jobs.personio.com/job/2923941",
+   "seen": "2026-12-28",
+   "team": "Marketing, Barcelona or San Francisco",
+   "family": "marketing",
+   "must": [
+    "an eye for detail",
+    "ownership of launches",
+    "experience working with creators"
+   ],
+   "duties": [
+    "Run creator programs for Didit",
+    "Test distribution channels and launch products"
+   ]
+  }
+ ]
+}
